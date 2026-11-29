@@ -28,7 +28,7 @@ The site is served by GitHub Pages straight from `main`, so anything merged into
 - Dark navy base, brass/gold as the main accent, red as a second accent. Glass cards, transparency, rounded (filleted) corners, never sharp ones.
 - Home: flow-field canvas background, a full-viewport 3D **drum** of plates (cover image plus a short title). Discipline and organisation filters. A compact badge row in the hero.
 - A plate enlarges, and is clickable, the moment the cursor is on it. The entrance and exit transitions mirror each other (the plate zooms in from the drum and back out to it).
-- Project view (desktop): a horizontal **drawing roll**, one sheet per screen, with the mouse wheel turning the sheets sideways. The project cover must never take half the screen.
+- Project view (desktop, wider than 760 px): a one-screen **bento** with no page scrolling. On the left are the title tile and the cover tile. On the right is one tile per sheet (group), plus tiles for Motion (videos), Drawings & reports (docs) and Engineering notes, packed by `bxPack()`. Clicking a tile grows it into a panel over the grid, and closing shrinks it back to the same tile. The drum zooms into the cover tile and back out. Phones keep the stacked project view.
 - Phone: nothing wider than the screen. A sideways swipe spins the drum, and the centre plate is the enlarged one. Keep the separate phone layout coherent.
 - Badges must render sharp (no upscaled raster).
 - Tone of the text: engineering and factual. Numbers, materials, thicknesses, processes. No marketing fluff.
