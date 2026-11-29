@@ -356,9 +356,8 @@ footer span:first-child{max-width:760px}
 .bxt.notes .k{font-family:var(--fm);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--red2)}
 .bxt.notes p{font-size:13.5px;line-height:1.55;color:var(--soft);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .bxt.notes .bxt-more{margin-top:auto;font-family:var(--fm);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--brass3)}
-.bxt.docs{padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(150deg,rgba(200,164,90,.14),rgba(255,255,255,.02))}
-.bxt.docs .n{font-family:var(--fd);font-size:46px;line-height:1;color:var(--brass3)}
-.bxt.docs b{font-family:var(--fd);font-weight:400;font-size:18px}
+.bxt.docs{background:#0d1e31}
+.bxt.docs>img.fg{background:#fff;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.45);object-fit:contain}
 .bxt.special{background:linear-gradient(150deg,rgba(181,52,58,.25),rgba(255,255,255,.02));padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between}
 .bxt.special .n{font-family:var(--fd);font-size:clamp(34px,3.2vw,52px);line-height:1;color:var(--ivory)}
 .bxt.special .n small{font-size:.5em;color:var(--brass3)}
@@ -391,9 +390,12 @@ footer span:first-child{max-width:760px}
 .bp-v video{width:100%;flex:1;min-height:0;object-fit:contain;background:#000;border-radius:10px}
 .bp-v figcaption{font-size:13px;color:var(--soft)}
 .bp-h{font-family:var(--fd);font-weight:400;font-size:28px;position:absolute;top:22px;left:24px}
-.bp-d{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;align-content:start;padding-top:64px;height:100%;overflow:auto}
+.bp-d{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;align-content:start;padding-top:64px;height:100%;overflow:auto}
 .bp-d a{display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:12px;border:1px solid rgba(230,203,138,.25);background:rgba(255,255,255,.04);text-decoration:none;transition:.2s}
 .bp-d a:hover{border-color:var(--brass3);background:rgba(200,164,90,.08)}
+.bp-d .pv{display:block;aspect-ratio:1.414;border-radius:8px;overflow:hidden;background:#fff}
+.bp-d .pv img{width:100%;height:100%;object-fit:contain;transition:transform .4s}
+.bp-d a:hover .pv img{transform:scale(1.03)}
 .bp-d a span{font-family:var(--fm);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--red2)}
 .bp-n{height:100%;overflow:auto;padding:52px 10px 10px;columns:3 300px;column-gap:36px}
 .bp-n h4{font-family:var(--fm);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass3);margin:0 0 8px;break-after:avoid}
@@ -1625,6 +1627,7 @@ document.getElementById('spNext').onclick=()=>openPlate((cur+1)%active.length);
 const bxMQ=matchMedia('(min-width:761px)');const BX=()=>bxMQ.matches;
 let bxItems=[],bxOpenI=-1,bxImg=0;
 const esc=s=>String(s).replace(/"/g,'&quot;');
+const dthumb=f=>`images/docthumbs/${f.split('/').pop().replace(/\.pdf$/i,'')}.jpg`;
 function bxChapters(p){const gs=groupsOf(p),out=[];
  if(p.special==='vawt')out.push({kind:'special'});
  gs.forEach((g,gi)=>out.push({kind:'g',g,gi}));
@@ -1644,7 +1647,7 @@ function bxTile(p,it,i){const pos=`grid-column:${it.c+1}/span ${it.w};grid-row:$
  if(it.kind==='g'){const g=it.g,m=g.imgs.find(x=>x.hl)||g.imgs[0];const t=strip(g.t).replace(/^Sheet\s*\d+\s*[—-]\s*/,'');
   return `<button class="bxt" style="${pos}" data-i="${i}" aria-label="Open ${esc(t)}"><img class="bg" src="${imgf(p,m.f)}" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="${imgf(p,m.f)}" alt="" loading="lazy" onerror="this.style.display='none'"><span class="go">↗</span><span class="lab"><small>${no} · <i>${g.imgs.length} views</i>${g.count?' · '+g.count:''}</small><b>${t}</b></span></button>`}
  if(it.kind==='motion'){const v=p.videos[0];return `<button class="bxt" style="${pos}" data-i="${i}" aria-label="Play videos"><img class="bg" src="${v.poster}" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="${v.poster}" alt="" loading="lazy"><span class="play">▶</span><span class="lab"><small>${no} · <i>${p.videos.length} video${p.videos.length>1?'s':''}</i></small><b>Motion</b></span></button>`}
- if(it.kind==='docs')return `<button class="bxt docs" style="${pos}" data-i="${i}" aria-label="Open drawings"><span class="go">↗</span><span class="n">${String(p.docs.length).padStart(2,'0')}</span><span><small class="mono" style="font-family:var(--fm);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--red2)">${no} · PDF</small><b style="display:block;margin-top:4px">Drawings &amp; reports</b></span></button>`;
+ if(it.kind==='docs'){const d=p.docs[0],th=dthumb(d.file);return `<button class="bxt docs" style="${pos}" data-i="${i}" aria-label="Open drawings and reports"><img class="bg" src="${th}" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="${th}" alt="" loading="lazy" onerror="this.style.display='none'"><span class="go">↗</span><span class="lab"><small>${no} · <i>${p.docs.length} PDF${p.docs.length>1?'s':''}</i></small><b>Drawings &amp; reports</b></span></button>`}
  if(it.kind==='special')return `<button class="bxt special" style="${pos}" data-i="${i}" aria-label="Open system impact"><span class="go">↗</span><span style="font-family:var(--fm);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass3)">${no} · System impact</span><span class="n">98.5<small>%</small></span><span style="font-size:12.5px;color:var(--soft)">EV battery-range coverage at 180 km/h</span></button>`;
  return `<button class="bxt notes" style="${pos}" data-i="${i}" aria-label="Read engineering notes"><span class="go">↗</span><span class="k">${no} · Engineering notes</span><p>${strip(p.overview||p.summary||'')}</p><span class="bxt-more">Overview · approach · results ›</span></button>`}
 function bxRender(p){const el=document.getElementById('bx');bxItems=bxChapters(p);const R=bxPack(bxItems);bxOpenI=-1;
@@ -1670,7 +1673,7 @@ function bxOpen(i){const p=curP,it=bxItems[i],pn=document.getElementById('bxPane
   const l=inn.querySelector('.bp-arr.l'),r=inn.querySelector('.bp-arr.r');if(l){l.onclick=e=>{e.stopPropagation();bxShow(bxImg-1)};r.onclick=e=>{e.stopPropagation();bxShow(bxImg+1)}}
   inn.querySelector('#bpView').onclick=()=>{lbList=g.imgs.map(m=>({src:imgf(p,m.f),cap:strip(m.c)}));lbShow(bxImg)};bxShow(0)}
  else if(it.kind==='motion')inn.innerHTML=`<h3 class="bp-h">Motion</h3><div class="bp-v">${p.videos.map(v=>`<figure><video controls preload="metadata" playsinline poster="${v.poster}"><source src="${v.file}" type="video/mp4"></video><figcaption>${v.caption}</figcaption></figure>`).join('')}</div>`;
- else if(it.kind==='docs')inn.innerHTML=`<h3 class="bp-h">Drawings &amp; reports</h3><div class="bp-d">${p.docs.map(d=>`<a href="${d.file}" target="_blank" rel="noopener"><span>PDF</span>${d.label}</a>`).join('')}</div>`;
+ else if(it.kind==='docs')inn.innerHTML=`<h3 class="bp-h">Drawings &amp; reports</h3><div class="bp-d">${p.docs.map(d=>`<a href="${d.file}" target="_blank" rel="noopener"><i class="pv"><img src="${dthumb(d.file)}" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"></i><span>PDF · opens in a new tab</span>${d.label}</a>`).join('')}</div>`;
  else if(it.kind==='special'){inn.innerHTML=`<div class="bp-s">${vawtSpecialHTML()}</div>`}
  else{const pend=p.pending||[];inn.innerHTML=`<div class="bp-n"><p class="summary">${p.summary||''}</p><h4>Project data</h4><dl>${Object.entries(p.meta||{}).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl><h4>Overview</h4><p>${p.overview||''}</p><h4>Approach</h4><p>${p.approach||''}</p><h4>Key results</h4><ul>${(p.results||[]).map(r=>`<li>${r}</li>`).join('')}</ul>${pend.length?`<h4>Pending sheets</h4><ul>${pend.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div>`}
  const tile=document.querySelector(`#bx .bxt[data-i="${i}"]`);pn.classList.remove('full');pn.style.transition='none';bxSet(pn,bxRel(tile));pn.classList.add('on');pn.offsetWidth;pn.style.transition='';

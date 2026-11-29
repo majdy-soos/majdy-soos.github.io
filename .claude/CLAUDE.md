@@ -31,6 +31,9 @@ The site is served by GitHub Pages straight from `main`, so anything merged into
 - Project view (desktop, wider than 760 px): a one-screen **bento** with no page scrolling. On the left are the title tile and the cover tile. On the right is one tile per sheet (group), plus tiles for Motion (videos), Drawings & reports (docs) and Engineering notes, packed by `bxPack()`. Clicking a tile grows it into a panel over the grid, and closing shrinks it back to the same tile. The drum zooms into the cover tile and back out. Phones keep the stacked project view.
 - Phone: nothing wider than the screen. A sideways swipe spins the drum, and the centre plate is the enlarged one. Keep the separate phone layout coherent.
 - Badges must render sharp (no upscaled raster).
+- Never show an empty or placeholder box (a bare number, a blank tile). Every tile shows real content: an image, a document preview or text.
+- Every PDF in `docs/` or `files/` has a first-page preview at `images/docthumbs/<pdf-name>.jpg`, rendered with `pdftoppm -f 1 -l 1 -scale-to 1200 -jpeg`. Make one for each new PDF.
+- Images in tiles always show in full (fit, over a blurred copy). Never crop them to fill a box.
 - Tone of the text: engineering and factual. Numbers, materials, thicknesses, processes. No marketing fluff.
 
 ## Media rules

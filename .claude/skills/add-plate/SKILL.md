@@ -23,6 +23,7 @@ The next number is the highest `id` in `PROJECTS` plus 1. `ms-028` (the CPU heat
 3. Check that every file carries the watermark, small and transparent. If one is missing, add it in the same style as the existing plates.
 4. Videos: trim to the content, encode as H.264 with `-preset veryfast -crf 23 -movflags +faststart`, and extract a poster frame.
 5. Name the files per `.claude/CLAUDE.md` and compress them.
+6. For each PDF, render its first-page preview to `images/docthumbs/<pdf-name>.jpg`.
 
 ## 4. Write the plate
 Append one object to the end of `PROJECTS`, following ms-030 and ms-031 as the reference for length and tone:
