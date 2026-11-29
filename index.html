@@ -335,8 +335,11 @@ footer span:first-child{max-width:760px}
 .bx-right{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr));min-height:0}
 .bxt{position:relative;overflow:hidden;border-radius:var(--r);border:1px solid rgba(230,203,138,.2);background:linear-gradient(150deg,rgba(255,255,255,.07),rgba(255,255,255,.02));cursor:pointer;transition:border-color .3s,transform .3s,box-shadow .3s;text-align:left;color:inherit;font:inherit;padding:0;min-height:0}
 .bxt:hover,.bxt:focus-visible{border-color:rgba(230,203,138,.6);box-shadow:0 18px 50px rgba(0,0,0,.45);outline:none}
-.bxt>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.88;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .3s}
-.bxt:hover>img{transform:scale(1.045);opacity:1}
+.bxt>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bxt>img.bg{filter:blur(22px) brightness(.42) saturate(1.15);transform:scale(1.2);opacity:.9}
+.bxt>img.fg{inset:12px 12px 62px;width:calc(100% - 24px);height:calc(100% - 74px);object-fit:contain;transition:filter .3s}
+#bxCover>img.fg{bottom:84px;height:calc(100% - 96px)}
+.bxt:hover>img.fg{filter:brightness(1.08)}
 .bxt .lab{position:absolute;left:0;right:0;bottom:0;padding:38px 16px 13px;background:linear-gradient(transparent,rgba(5,12,22,.94))}
 .bxt .lab small{display:block;font-family:var(--fm);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass3)}
 .bxt .lab small i{font-style:normal;color:var(--red2)}
@@ -1639,15 +1642,15 @@ function bxPack(items){/* sizes: first image chapter 2x2, notes 2x1, others 1x1;
  return Math.max(R,...items.map(it=>it.r+it.h))}
 function bxTile(p,it,i){const pos=`grid-column:${it.c+1}/span ${it.w};grid-row:${it.r+1}/span ${it.h}`,no=String(i+1).padStart(2,'0');
  if(it.kind==='g'){const g=it.g,m=g.imgs.find(x=>x.hl)||g.imgs[0];const t=strip(g.t).replace(/^Sheet\s*\d+\s*[—-]\s*/,'');
-  return `<button class="bxt" style="${pos}" data-i="${i}" aria-label="Open ${esc(t)}"><img src="${imgf(p,m.f)}" alt="" loading="lazy" onerror="this.style.display='none'"><span class="go">↗</span><span class="lab"><small>${no} · <i>${g.imgs.length} views</i>${g.count?' · '+g.count:''}</small><b>${t}</b></span></button>`}
- if(it.kind==='motion'){const v=p.videos[0];return `<button class="bxt" style="${pos}" data-i="${i}" aria-label="Play videos"><img src="${v.poster}" alt="" loading="lazy"><span class="play">▶</span><span class="lab"><small>${no} · <i>${p.videos.length} video${p.videos.length>1?'s':''}</i></small><b>Motion</b></span></button>`}
+  return `<button class="bxt" style="${pos}" data-i="${i}" aria-label="Open ${esc(t)}"><img class="bg" src="${imgf(p,m.f)}" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="${imgf(p,m.f)}" alt="" loading="lazy" onerror="this.style.display='none'"><span class="go">↗</span><span class="lab"><small>${no} · <i>${g.imgs.length} views</i>${g.count?' · '+g.count:''}</small><b>${t}</b></span></button>`}
+ if(it.kind==='motion'){const v=p.videos[0];return `<button class="bxt" style="${pos}" data-i="${i}" aria-label="Play videos"><img class="bg" src="${v.poster}" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="${v.poster}" alt="" loading="lazy"><span class="play">▶</span><span class="lab"><small>${no} · <i>${p.videos.length} video${p.videos.length>1?'s':''}</i></small><b>Motion</b></span></button>`}
  if(it.kind==='docs')return `<button class="bxt docs" style="${pos}" data-i="${i}" aria-label="Open drawings"><span class="go">↗</span><span class="n">${String(p.docs.length).padStart(2,'0')}</span><span><small class="mono" style="font-family:var(--fm);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--red2)">${no} · PDF</small><b style="display:block;margin-top:4px">Drawings &amp; reports</b></span></button>`;
  if(it.kind==='special')return `<button class="bxt special" style="${pos}" data-i="${i}" aria-label="Open system impact"><span class="go">↗</span><span style="font-family:var(--fm);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass3)">${no} · System impact</span><span class="n">98.5<small>%</small></span><span style="font-size:12.5px;color:var(--soft)">EV battery-range coverage at 180 km/h</span></button>`;
  return `<button class="bxt notes" style="${pos}" data-i="${i}" aria-label="Read engineering notes"><span class="go">↗</span><span class="k">${no} · Engineering notes</span><p>${strip(p.overview||p.summary||'')}</p><span class="bxt-more">Overview · approach · results ›</span></button>`}
 function bxRender(p){const el=document.getElementById('bx');bxItems=bxChapters(p);const R=bxPack(bxItems);bxOpenI=-1;
  el.innerHTML=`<div class="bx-top"><div class="grp"><button class="sp-btn" data-a="prev">← Prev</button><button class="sp-btn" data-a="next">Next →</button></div><div class="crumb">Plate <b>${p.n}</b> · ${strip(p.tag)}</div><button class="sp-btn" data-a="close">Back to the drum ✕</button></div>
  <div class="bx-grid" id="bxGrid"><div class="bx-left"><div class="bxt txt title"><div class="tag">Plate ${p.n} · ${p.id}</div><h1>${p.title}</h1><div class="metric">${p.metric||''}</div></div>
-  <button class="bxt" id="bxCover" aria-label="View cover image"><img src="${cover(p)}" alt="${esc(strip(p.title))}"><span class="lab"><small>${strip(p.meta&&p.meta.Employer||p.meta&&p.meta.Client||'')}</small><b>${p.brief||strip(p.summary||'')}</b></span></button></div>
+  <button class="bxt" id="bxCover" aria-label="View cover image"><img class="bg" src="${cover(p)}" alt="" aria-hidden="true"><img class="fg" src="${cover(p)}" alt="${esc(strip(p.title))}"><span class="lab"><small>${strip(p.meta&&p.meta.Employer||p.meta&&p.meta.Client||'')}</small><b>${p.brief||strip(p.summary||'')}</b></span></button></div>
   <div class="bx-right" style="grid-template-rows:repeat(${R},minmax(0,1fr))">${bxItems.map((it,i)=>bxTile(p,it,i)).join('')}</div></div>
  <div class="bx-panel" id="bxPanel"><button class="bp-x" aria-label="Close">✕</button><div class="in"></div></div>`;
  el.querySelector('[data-a=prev]').onclick=()=>openPlate((cur-1+active.length)%active.length);
