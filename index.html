@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Majdy Al-Sous — Mechanical Design &amp; Simulation Engineer · Fully Defined™</title>
-<meta name="description" content="Design engineer and freelance practice Fully Defined — sheet metal, weldments, CFD and FEA, for clients worldwide. Twenty-one plates of selected work from more than 100 projects, every one released to production.">
+<meta name="description" content="Design engineer and freelance practice Fully Defined — sheet metal, weldments, CFD and FEA, for clients worldwide. Twenty-two plates of selected work from more than 100 projects, every one released to production.">
 <link rel="canonical" href="https://majdy-soos.github.io/">
 <link rel="icon" type="image/svg+xml" href="images/brand/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="images/brand/favicon-48.png">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fully Defined — Majdy Al-Sous">
 <meta property="og:title" content="Fully Defined™ — Mechanical Design &amp; Simulation · Majdy Al-Sous">
-<meta property="og:description" content="Freelance mechanical design and simulation, worldwide: sheet metal, machine design, CFD and FEA. Twenty-one plates of selected work from more than 100 projects.">
+<meta property="og:description" content="Freelance mechanical design and simulation, worldwide: sheet metal, machine design, CFD and FEA. Twenty-two plates of selected work from more than 100 projects.">
 <meta property="og:url" content="https://majdy-soos.github.io/">
 <meta property="og:image" content="https://majdy-soos.github.io/images/brand/og-cover.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -324,11 +324,11 @@ footer span:first-child{max-width:760px}
 .bx{display:none}
 .spread.bmode.on{display:block}
 .spread.bmode .sp-hero,.spread.bmode .sp-body{display:none}
-.spread.bmode .bx{display:grid;grid-template-rows:auto minmax(0,1fr);gap:14px;height:100%;padding:16px 22px 22px;position:relative;background:radial-gradient(ellipse at 80% 120%,rgba(181,52,58,.18),transparent 55%),radial-gradient(ellipse at 0 -20%,rgba(200,164,90,.1),transparent 50%),#0b1826}
+.spread.bmode .bx{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:14px;height:100%;padding:16px 22px 22px;position:relative;background:radial-gradient(ellipse at 80% 120%,rgba(181,52,58,.18),transparent 55%),radial-gradient(ellipse at 0 -20%,rgba(200,164,90,.1),transparent 50%),#0b1826}
 .bx-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .bx-top .grp{display:flex;gap:8px}
 .bx-top .sp-btn{position:static}
-.bx-top .crumb{font-family:var(--fm);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bx-top>*{flex-shrink:0}.bx-top .crumb{flex:0 1 auto;min-width:0;font-family:var(--fm);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bx-top .crumb b{color:var(--brass3);font-weight:400}
 .bx-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px;min-height:0}
 .bx-left{display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px;min-height:0}
@@ -416,6 +416,31 @@ footer span:first-child{max-width:760px}
  .sp-body{grid-template-columns:1fr}.rail{display:none}.sp-hero{height:42vh;min-height:280px}.sp-close{font-size:0;width:40px;height:40px;padding:0;display:grid;place-items:center;top:16px;right:16px}.sp-close::after{content:"✕";font-size:14px}.sp-nav{top:16px;left:16px}.sp-hero .t{left:18px;right:18px;bottom:18px}.ch{padding:0 18px 34px}.strip figure{height:220px}
  footer{flex-direction:column}
 }
+
+/* ================= PROJECT VIEW · PHONE CHAPTER BAR ================= */
+.sp-chips,.sp-end,.fold .more-b{display:none}
+@media(max-width:760px){
+ .sp-chips{display:flex;position:sticky;top:0;z-index:5;align-items:center;gap:8px;padding:10px 10px 10px 14px;background:linear-gradient(135deg,#132339,#0e1c2e 60%,#2a1924);border-bottom:1px solid rgba(230,203,138,.18);box-shadow:0 10px 24px -14px rgba(0,0,0,.7)}
+ .sp-chips .cl{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:18px}
+ .sp-chips .cl::-webkit-scrollbar{display:none}
+ .sp-chips a{flex:0 0 auto;font-family:var(--fm);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid rgba(230,203,138,.2);background:rgba(255,255,255,.03);white-space:nowrap;transition:color .25s,border-color .25s,background .25s}
+ .sp-chips a small{color:var(--dim);margin-right:6px;font-size:8.5px}
+ .sp-chips a.on{color:var(--brass3);border-color:rgba(224,84,91,.75);background:rgba(224,84,91,.12)}.sp-chips a.on small{color:var(--red2)}
+ .sp-chips .cx{position:static;flex:0 0 auto;width:34px;height:34px;padding:0;display:grid;place-items:center;font-size:13px;letter-spacing:0;opacity:0;transform:scale(.7);pointer-events:none;transition:opacity .25s,transform .25s}
+ .spread.stuck .sp-chips .cx{opacity:1;transform:none;pointer-events:auto}
+ .spread .sp-nav,.spread .sp-close{transition:opacity .25s,transform .25s}
+ .spread.stuck .sp-nav,.spread.stuck .sp-close{opacity:0;transform:translateY(-8px);pointer-events:none}
+ .strip{align-items:flex-start}
+ .fold p{margin-bottom:6px}
+ .fold:not(.open) p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+ .fold .more-b{display:inline-flex;align-items:center;gap:8px;margin:2px 0 8px;padding:7px 12px;border-radius:999px;border:1px solid rgba(230,203,138,.28);background:rgba(255,255,255,.03);font-family:var(--fm);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass3);cursor:pointer}
+ .fold.short .more-b{display:none}.fold.short p{-webkit-mask-image:none;mask-image:none}
+ .sp-end{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:30px}
+ .sp-end button{text-align:left;padding:14px 14px 15px;border-radius:var(--r);border:1px solid rgba(230,203,138,.22);background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 50%,rgba(224,84,91,.08));color:var(--ivory);font-family:var(--fd);font-size:14px;line-height:1.3;cursor:pointer}
+ .sp-end button small{display:block;font-family:var(--fm);font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--brass3);margin-bottom:7px}
+ .sp-end button:last-child{text-align:right}
+}
+@media(max-width:760px) and (prefers-reduced-motion:reduce){.sp-chips .cl{scroll-behavior:auto}.sp-chips *,.spread .sp-nav,.spread .sp-close{transition:none}}
 
 /* ================= PHONE / TABLET ================= */
 #scene{touch-action:pan-y}
@@ -665,6 +690,7 @@ nav.main{flex:0 1 auto;min-width:0}
 <div class="spread" id="spread" role="dialog" aria-modal="true">
   <div class="sp-hero"><img id="spImg" alt=""><div class="sp-nav"><button class="sp-btn" id="spPrev">← Prev</button><button class="sp-btn" id="spNext">Next →</button></div><button class="sp-btn sp-close" id="spClose">Back to the drum ✕</button>
     <div class="t"><div class="tag" id="spTag"></div><h1 id="spTitle"></h1><div class="metric" id="spMetric"></div></div></div>
+  <nav class="sp-chips" id="spChips" aria-label="Sections of this plate"><div class="cl" id="spChipList"></div><button class="sp-btn cx" id="spChipClose" aria-label="Back to the drum">✕</button></nav>
   <div class="sp-body"><nav class="rail"><div class="k">Sheet register</div><div id="spRail"></div></nav>
     <div class="chapters" id="spCh"></div>
     <aside class="side" id="spSide"></aside></div>
@@ -1403,7 +1429,7 @@ const PROJECTS = [
   title:"Spiral Staircase — Fuel Burger, Amman",
   summary:"A 5.4 m spiral staircase for the Fuel Burger flagship in Amman, designed and built end-to-end at SteelX Jordan. 26 pie-cut treads carried on a single Ø100 mm structural pipe, wrapped on the outside by a continuous 6 mm sheet-steel stringer bent and welded into one helix from floor to landing — then powder-coated in Fuel Burger's signature red and set behind a glass balustrade on arrival.",
   metric:"5,415 mm rise · 26 treads · Ø100 mm column · one 6 mm helical stringer",
-  v:"1",
+  v:"2",
   meta:{Role:"Design engineer — CAD, shop drawings, renders", Client:"Fuel Burger — Amman", Employer:"SteelX Jordan", Material:"Mild steel · Ø100 mm pipe column · 6 mm helical stringer · 4 mm treads · red powder coat · toughened-glass balustrade", Tools:"SolidWorks · KeyShot · shop drawings", Year:"2026"},
   overview:"Fuel Burger's Amman flagship needed a spiral stair that worked as a piece of the shopfront, not something hidden behind a guardrail. The brief was a single sculptural element — one continuous curve from the ground floor to the mezzanine, painted in the restaurant's red, with no visible stringer brackets or balusters cluttering the line. SteelX Jordan took it from concept renders through shop drawings and built it on the floor in Amman before it went out for install and finish.",
   approach:"The stair is a Ø100 mm structural pipe carrying 26 treads, with the outer edge of every tread bound into a single 6 mm sheet-steel ribbon bent and welded into a continuous helix. That outer skin is what gives the stair its line — the usual bolted stringer flanges and balusters disappear because the ribbon is doing both jobs at once. Everything downstream of the concept was drawn parametrically so the helix, the pie-cut treads and the base and landing plates stayed coordinated as the exact floor-to-floor rise was fixed on site. The treads are laser-cut as individual pieces with a folded nosing lip; the stringer is released as a flat development and rolled on the plate roll, in sections sized to what could be handled and offered up on the floor. On the shop floor the column was stood and plumbed first, treads tacked to the pipe in sequence up the column, and then the stringer sections rolled, offered up and seam-welded along the tread outer edges and to each other. The upper landing closes with a bent-sheet skirt of the same 6 mm stock turning the floor opening, and a glass-panel balustrade on steel posts carries along the mezzanine edge; at the base, a mounting plate under the column bolts straight to the slab. The full unit was lifted as one piece for install and then powder-coated in the brand red.",
@@ -1506,7 +1532,7 @@ function layout(){const n=Math.max(active.length,1);step=360/n;let cw=innerWidth
   cw=Math.max(170,Math.min(cw,(bot-top)/0.84));ring.style.transform='translateY('+Math.round((top+bot)/2-H/2)+'px)'}else{ring.style.transform='';document.querySelector('.title-block').style.bottom=''}
  document.documentElement.style.setProperty('--cw',cw+'px');R=Math.max(560,(cw*1.15*n)/(2*Math.PI))}
 function plateHTML(p){return `<div class="frame"><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
- <div class="mat"><img src="${cover(p)}" alt="" draggable="false" loading="lazy"><div class="sheen"></div>
+ <div class="mat"><img src="${cover(p)}" alt="${strip(p.title).replace(/"/g,'&quot;')}" draggable="false" loading="lazy"><div class="sheen"></div>
  <div class="band"><div class="num"><span>Plate ${p.n}</span><i>${strip(p.tag).split('·')[0].trim()}</i></div><h3>${p.title}</h3><div class="brief">${p.brief||''}</div></div></div></div>
  <div class="refl"><img src="${cover(p)}" alt="" draggable="false" loading="lazy"></div>`}
 function buildNumerals(){document.getElementById('numerals').innerHTML=active.map((p,i)=>`<b data-i="${i}" title="${strip(p.title)}">${p.n}</b>`).join('');
@@ -1589,8 +1615,24 @@ function groupsOf(p){
  if(p.groups)return p.groups;
  const caps=p.gcaps||[],n=caps.length||p.gallery||0;
  return [{t:'Gallery',reg:'Gallery',count:String(n).padStart(2,'0'),imgs:Array.from({length:n},(_,k)=>({f:String(k+1).padStart(2,'0'),c:caps[k]||`${strip(p.title)} — detail ${k+1}`}))}]}
+/* phone: sticky chapter bar, folded notes, next-plate links */
+function spEndHTML(){if(active.length<2)return'';const a=active[(cur-1+active.length)%active.length],b=active[(cur+1)%active.length];
+ return `<div class="sp-end"><button type="button" data-a="prev"><small>← Plate ${a.n}</small>${strip(a.title)}</button><button type="button" data-a="next"><small>Plate ${b.n} →</small>${strip(b.title)}</button></div>`}
+function spPhone(chapters){const list=document.getElementById('spChipList'),side=document.getElementById('spSide'),bar=document.getElementById('spChips');
+ const items=chapters.map((c,k)=>({id:'ch'+k,label:c.reg}));items.push({id:'spSide',label:'Notes'});
+ list.innerHTML=items.map((it,k)=>`<a href="#" data-t="${it.id}" class="${k?'':'on'}"><small>${String(k+1).padStart(2,'0')}</small>${it.label}</a>`).join('');list.scrollLeft=0;
+ const tops=()=>items.map(it=>{const el=document.getElementById(it.id);return el?el.getBoundingClientRect().top-sp.getBoundingClientRect().top+sp.scrollTop:1e9});
+ list.querySelectorAll('a').forEach(a=>a.onclick=e=>{e.preventDefault();const k=[...list.children].indexOf(a);sp.scrollTo({top:Math.max(0,tops()[k]-bar.offsetHeight-8),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+ side.querySelectorAll('.fold').forEach(f=>{const p=f.querySelector('p'),b=f.querySelector('.more-b');
+  b.onclick=()=>{const o=f.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Show less ↑':'Read more ↓'}});
+ requestAnimationFrame(()=>side.querySelectorAll('.fold').forEach(f=>{const p=f.querySelector('p');if(p.scrollHeight<=p.clientHeight+4)f.classList.add('short')}));
+ side.querySelectorAll('.sp-end button').forEach(b=>b.onclick=()=>openPlate(b.dataset.a==='prev'?(cur-1+active.length)%active.length:(cur+1)%active.length));
+ let last=-1;sp.onscroll=()=>{if(BX())return;sp.classList.toggle('stuck',bar.getBoundingClientRect().top<=sp.getBoundingClientRect().top+1&&sp.scrollTop>0);
+  const t=tops(),y=sp.scrollTop+bar.offsetHeight+60;let on=0;t.forEach((v,k)=>{if(v<=y)on=k});if(sp.scrollTop+sp.clientHeight>=sp.scrollHeight-4)on=t.length-1;
+  if(on!==last){last=on;list.querySelectorAll('a').forEach((a,k)=>a.classList.toggle('on',k===on));const a=list.children[on];if(a)list.scrollTo({left:a.offsetLeft-list.clientWidth/2+a.offsetWidth/2})}};
+ sp.classList.remove('stuck')}
 function fill(p){cur=active.indexOf(p);curP=p;
- document.getElementById('spImg').src=cover(p);document.getElementById('spTag').textContent=`Plate ${p.n} · ${strip(p.tag)}`;
+ document.getElementById('spImg').src=cover(p);document.getElementById('spImg').alt=strip(p.title);document.getElementById('spTag').textContent=`Plate ${p.n} · ${strip(p.tag)}`;
  document.getElementById('spTitle').innerHTML=p.title;document.getElementById('spMetric').innerHTML=p.metric||'';
  const gs=groupsOf(p),pend=p.pending||[];const chapters=[];
  if(p.special==='vawt')chapters.push({t:'System Impact',reg:'Impact',html:vawtSpecialHTML()});
@@ -1605,7 +1647,8 @@ function fill(p){cur=active.indexOf(p);curP=p;
   ${c.docs?`<div class="docs">${c.docs.map(d=>`<a href="${d.file}" target="_blank" rel="noopener">${d.label}</a>`).join('')}</div>`:''}
   </section>`).join('');
  document.getElementById('spSide').innerHTML=`<p class="summary">${p.summary}</p><h4>Project data</h4><dl>${Object.entries(p.meta).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
-  <h4>Overview</h4><p>${p.overview}</p><h4>Approach</h4><p>${p.approach}</p><h4>Key results</h4><ul>${p.results.map(r=>`<li>${r}</li>`).join('')}</ul>`;
+  <h4>Key results</h4><ul>${p.results.map(r=>`<li>${r}</li>`).join('')}</ul><h4>Overview</h4><div class="fold"><p>${p.overview}</p><button class="more-b" type="button" aria-expanded="false">Read more ↓</button></div><h4>Approach</h4><div class="fold"><p>${p.approach}</p><button class="more-b" type="button" aria-expanded="false">Read more ↓</button></div>${spEndHTML()}`;
+ spPhone(chapters);
  const ch=document.getElementById('spCh');ch.scrollTop=0;sp.scrollTop=0;document.getElementById('spSide').scrollTop=0;
  document.querySelectorAll('.rail a[data-k]').forEach(a=>a.onclick=()=>{document.getElementById('ch'+a.dataset.k).scrollIntoView({behavior:'smooth',block:'start'})});
  const side=document.getElementById('spSide');sp.classList.remove('compact');const cmp=()=>{if(innerWidth<=1100)return;if(ch.scrollTop>40||side.scrollTop>40)sp.classList.add('compact');else if(ch.scrollTop===0&&side.scrollTop===0)sp.classList.remove('compact')};side.onscroll=cmp;
@@ -1619,7 +1662,7 @@ function closeSpread(){lastInput=performance.now();if(bxOpenI>=0){const pn=docum
  sp.classList.remove('vis');
  requestAnimationFrame(()=>{const r=card.getBoundingClientRect();z.style.transition='all .55s cubic-bezier(.4,0,.2,1)';Object.assign(z.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',opacity:0});setTimeout(()=>{done();z.remove()},560)});
  history.replaceState(null,'','#/')}
-document.getElementById('spClose').onclick=closeSpread;
+document.getElementById('spClose').onclick=closeSpread;document.getElementById('spChipClose').onclick=closeSpread;
 document.getElementById('spPrev').onclick=()=>openPlate((cur-1+active.length)%active.length);
 document.getElementById('spNext').onclick=()=>openPlate((cur+1)%active.length);
 
@@ -1645,9 +1688,9 @@ function bxPack(items){/* sizes: first image chapter 2x2, notes 2x1, others 1x1;
  return Math.max(R,...items.map(it=>it.r+it.h))}
 function bxTile(p,it,i){const pos=`grid-column:${it.c+1}/span ${it.w};grid-row:${it.r+1}/span ${it.h}`,no=String(i+1).padStart(2,'0');
  if(it.kind==='g'){const g=it.g,m=g.imgs.find(x=>x.hl)||g.imgs[0];const t=strip(g.t).replace(/^Sheet\s*\d+\s*[—-]\s*/,'');
-  return `<button class="bxt" style="${pos}" data-i="${i}" aria-label="Open ${esc(t)}"><img class="bg" src="${imgf(p,m.f)}" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="${imgf(p,m.f)}" alt="" loading="lazy" onerror="this.style.display='none'"><span class="go">↗</span><span class="lab"><small>${no} · <i>${g.imgs.length} views</i>${g.count?' · '+g.count:''}</small><b>${t}</b></span></button>`}
- if(it.kind==='motion'){const v=p.videos[0];return `<button class="bxt" style="${pos}" data-i="${i}" aria-label="Play videos"><img class="bg" src="${v.poster}" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="${v.poster}" alt="" loading="lazy"><span class="play">▶</span><span class="lab"><small>${no} · <i>${p.videos.length} video${p.videos.length>1?'s':''}</i></small><b>Motion</b></span></button>`}
- if(it.kind==='docs'){const d=p.docs[0],th=dthumb(d.file);return `<button class="bxt docs" style="${pos}" data-i="${i}" aria-label="Open drawings and reports"><img class="bg" src="${th}" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="${th}" alt="" loading="lazy" onerror="this.style.display='none'"><span class="go">↗</span><span class="lab"><small>${no} · <i>${p.docs.length} PDF${p.docs.length>1?'s':''}</i></small><b>Drawings &amp; reports</b></span></button>`}
+  return `<button class="bxt" style="${pos}" data-i="${i}" aria-label="Open ${esc(t)}"><img class="bg" src="${imgf(p,m.f)}" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="${imgf(p,m.f)}" alt="${esc(strip(m.c))}" loading="lazy" onerror="this.style.display='none'"><span class="go">↗</span><span class="lab"><small>${no} · <i>${g.imgs.length} views</i>${g.count?' · '+g.count:''}</small><b>${t}</b></span></button>`}
+ if(it.kind==='motion'){const v=p.videos[0];return `<button class="bxt" style="${pos}" data-i="${i}" aria-label="Play videos"><img class="bg" src="${v.poster}" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="${v.poster}" alt="${esc(strip(v.caption))}" loading="lazy"><span class="play">▶</span><span class="lab"><small>${no} · <i>${p.videos.length} video${p.videos.length>1?'s':''}</i></small><b>Motion</b></span></button>`}
+ if(it.kind==='docs'){const d=p.docs[0],th=dthumb(d.file);return `<button class="bxt docs" style="${pos}" data-i="${i}" aria-label="Open drawings and reports"><img class="bg" src="${th}" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="${th}" alt="${esc('First page — '+strip(d.label))}" loading="lazy" onerror="this.style.display='none'"><span class="go">↗</span><span class="lab"><small>${no} · <i>${p.docs.length} PDF${p.docs.length>1?'s':''}</i></small><b>Drawings &amp; reports</b></span></button>`}
  if(it.kind==='special')return `<button class="bxt special" style="${pos}" data-i="${i}" aria-label="Open system impact"><span class="go">↗</span><span style="font-family:var(--fm);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass3)">${no} · System impact</span><span class="n">98.5<small>%</small></span><span style="font-size:12.5px;color:var(--soft)">EV battery-range coverage at 180 km/h</span></button>`;
  return `<button class="bxt notes" style="${pos}" data-i="${i}" aria-label="Read engineering notes"><span class="go">↗</span><span class="k">${no} · Engineering notes</span><p>${strip(p.overview||p.summary||'')}</p><span class="bxt-more">Overview · approach · results ›</span></button>`}
 function bxRender(p){const el=document.getElementById('bx');bxItems=bxChapters(p);const R=bxPack(bxItems);bxOpenI=-1;
@@ -1673,13 +1716,13 @@ function bxOpen(i){const p=curP,it=bxItems[i],pn=document.getElementById('bxPane
   const l=inn.querySelector('.bp-arr.l'),r=inn.querySelector('.bp-arr.r');if(l){l.onclick=e=>{e.stopPropagation();bxShow(bxImg-1)};r.onclick=e=>{e.stopPropagation();bxShow(bxImg+1)}}
   inn.querySelector('#bpView').onclick=()=>{lbList=g.imgs.map(m=>({src:imgf(p,m.f),cap:strip(m.c)}));lbShow(bxImg)};bxShow(0)}
  else if(it.kind==='motion')inn.innerHTML=`<h3 class="bp-h">Motion</h3><div class="bp-v">${p.videos.map(v=>`<figure><video controls preload="metadata" playsinline poster="${v.poster}"><source src="${v.file}" type="video/mp4"></video><figcaption>${v.caption}</figcaption></figure>`).join('')}</div>`;
- else if(it.kind==='docs')inn.innerHTML=`<h3 class="bp-h">Drawings &amp; reports</h3><div class="bp-d">${p.docs.map(d=>`<a href="${d.file}" target="_blank" rel="noopener"><i class="pv"><img src="${dthumb(d.file)}" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"></i><span>PDF · opens in a new tab</span>${d.label}</a>`).join('')}</div>`;
+ else if(it.kind==='docs')inn.innerHTML=`<h3 class="bp-h">Drawings &amp; reports</h3><div class="bp-d">${p.docs.map(d=>`<a href="${d.file}" target="_blank" rel="noopener"><i class="pv"><img src="${dthumb(d.file)}" alt="${esc('First page — '+strip(d.label))}" loading="lazy" onerror="this.parentNode.style.display='none'"></i><span>PDF · opens in a new tab</span>${d.label}</a>`).join('')}</div>`;
  else if(it.kind==='special'){inn.innerHTML=`<div class="bp-s">${vawtSpecialHTML()}</div>`}
  else{const pend=p.pending||[];inn.innerHTML=`<div class="bp-n"><p class="summary">${p.summary||''}</p><h4>Project data</h4><dl>${Object.entries(p.meta||{}).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl><h4>Overview</h4><p>${p.overview||''}</p><h4>Approach</h4><p>${p.approach||''}</p><h4>Key results</h4><ul>${(p.results||[]).map(r=>`<li>${r}</li>`).join('')}</ul>${pend.length?`<h4>Pending sheets</h4><ul>${pend.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div>`}
  const tile=document.querySelector(`#bx .bxt[data-i="${i}"]`);pn.classList.remove('full');pn.style.transition='none';bxSet(pn,bxRel(tile));pn.classList.add('on');pn.offsetWidth;pn.style.transition='';
  requestAnimationFrame(()=>{bxSet(pn,bxRel(document.getElementById('bxGrid')));pn.classList.add('full');if(it.kind==='special')setTimeout(()=>initVawtAnim(pn.querySelector('.vx')),400)})}
 function bxShow(j){const g=bxItems[bxOpenI].g,n=g.imgs.length;bxImg=(j+n)%n;const m=g.imgs[bxImg],im=document.getElementById('bpImg');im.style.opacity=.15;
- const src=imgf(curP,m.f);const pre=new Image();pre.onload=pre.onerror=()=>{im.src=src;im.style.opacity=1};pre.src=src;
+ const src=imgf(curP,m.f);const pre=new Image();pre.onload=pre.onerror=()=>{im.src=src;im.alt=strip(m.c);im.style.opacity=1};pre.src=src;
  document.getElementById('bpCap').innerHTML=m.c;document.getElementById('bpPos').textContent=`${String(bxImg+1).padStart(2,'0')} / ${String(n).padStart(2,'0')}`;
  document.querySelectorAll('#bxPanel .bp-th button').forEach((b,k)=>b.classList.toggle('on',k===bxImg))}
 function bxClose(){const pn=document.getElementById('bxPanel');if(!pn||bxOpenI<0)return;const tile=document.querySelector(`#bx .bxt[data-i="${bxOpenI}"]`);
@@ -1777,7 +1820,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
 /* ============================== LIGHTBOX ============================== */
 const lb=document.getElementById('lightbox');let lbList=[],lbIdx=0;
-function lbShow(i){lbIdx=(i+lbList.length)%lbList.length;const it=lbList[lbIdx];lb.querySelector('img').src=it.src;lb.querySelector('.lb-cap').textContent=it.cap;lb.classList.add('open')}
+function lbShow(i){lbIdx=(i+lbList.length)%lbList.length;const it=lbList[lbIdx];lb.querySelector('img').src=it.src;lb.querySelector('img').alt=it.cap||'';lb.querySelector('.lb-cap').textContent=it.cap;lb.classList.add('open')}
 function lbClose(){lb.classList.remove('open')}
 document.addEventListener('click',e=>{
  const im=e.target.closest('#spread .strip:not(.v-strip) img, #spread .sp-hero>img');
@@ -1793,4 +1836,4 @@ rebuild();route();requestAnimationFrame(tick);
 </script>
 <script data-goatcounter="https://majdysoos.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
-</html>
+</html>
