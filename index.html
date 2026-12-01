@@ -520,6 +520,11 @@ html,body{overflow-x:hidden;max-width:100%;width:100%}
 .fl{display:grid;grid-template-columns:minmax(280px,.8fr) 1.6fr;gap:14px}
 .fl-card{padding:34px 30px;display:flex;flex-direction:column;align-items:flex-start}
 .fl-card svg{height:86px;width:auto;fill:var(--ivory)}
+.fd-anim{display:none;border:0;background:transparent;pointer-events:none;color-scheme:normal;height:36px;width:199px;transition:height .4s,width .4s}
+@media(min-width:1100px){.brand .mark .fd-anim{display:block}.brand .mark svg{display:none}.topbar.solid .brand .mark .fd-anim{height:30px;width:166px}}
+.fd-lock{display:flex;align-items:flex-start;gap:4px;align-self:flex-start;margin-bottom:6px}
+.fd-lock iframe{border:0;background:transparent;pointer-events:none;color-scheme:normal;height:150px;width:342px;max-width:100%}
+.fd-lock .tm{font-size:13px;margin-top:4px}
 .fl-card .wm{font-family:var(--fm);font-size:12px;letter-spacing:.42em;text-transform:uppercase;color:var(--brass3);margin-top:20px}
 .fl-card p{font-size:13.5px;line-height:1.7;color:var(--soft);margin-top:16px}
 .fl-card p b{color:var(--ivory);font-weight:600}
@@ -550,7 +555,7 @@ nav.main{flex:0 1 auto;min-width:0}
 #stage.m2 .title-block .eyebrow,#stage.m3 .title-block .eyebrow{margin-top:8px}
 #stage.m2 .hero-badges{margin-top:10px}#stage.m2 .hero-badges img{width:38px;height:38px}
 @media(max-width:1100px){.fl{grid-template-columns:1fr}.fl-steps{grid-template-columns:repeat(2,1fr)}.fl-step:nth-child(3){border-left:0}.fl-step:nth-child(n+3){border-top:1px solid rgba(230,203,138,.16)}}
-@media(max-width:760px){.brand{gap:10px}.brand .mark svg{height:28px}.topbar.solid .brand .mark svg{height:24px}.fl-grid{grid-template-columns:1fr;gap:10px}.fl-card{padding:26px 22px}.fl-card svg{height:64px}.fl-card .c-links{align-self:stretch}.fl-steps{grid-template-columns:1fr;padding:4px 6px}.fl-step{border-left:0!important;border-top:1px solid rgba(230,203,138,.16)}.fl-step:first-child{border-top:0}}
+@media(max-width:760px){.brand{gap:10px}.brand .mark svg{height:28px}.topbar.solid .brand .mark svg{height:24px}.fl-grid{grid-template-columns:1fr;gap:10px}.fl-card{padding:26px 22px}.fl-card svg{height:64px}.fd-lock iframe{height:118px;width:269px}.fl-card .c-links{align-self:stretch}.fl-steps{grid-template-columns:1fr;padding:4px 6px}.fl-step{border-left:0!important;border-top:1px solid rgba(230,203,138,.16)}.fl-step:first-child{border-top:0}}
 .filters button{white-space:nowrap}
 .topbar{flex-wrap:nowrap}.brand{white-space:nowrap}
 @media(min-width:761px) and (max-width:1020px){nav.main a{padding:9px 9px;letter-spacing:.08em}.brand small{display:none}.topbar{padding-left:24px;padding-right:24px}}
@@ -563,7 +568,7 @@ nav.main{flex:0 1 auto;min-width:0}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="fd-mark" viewBox="0 0 451 420"><path d="M176.0,68.0L210.0,0.0L0.0,0.0L0.0,420.0L70.0,280.0L70.0,243.0L106.5,243.0L18.0,420.0L246.2,419.9L259.0,419.2L271.8,417.7L284.5,415.4L297.0,412.4L306.9,409.4L316.6,405.9L328.5,400.9L337.7,396.4L346.7,391.4L355.5,386.0L366.1,378.7L374.2,372.3L382.0,365.6L389.5,358.5L398.3,349.1L405.0,341.2L411.2,333.0L418.4,322.3L423.7,313.5L428.6,304.4L433.0,295.1L436.9,285.6L441.2,273.4L444.1,263.5L446.4,253.5L448.7,240.8L450.0,230.6L450.7,220.3L451.0,210.0L450.6,197.1L449.7,186.9L448.3,176.6L446.4,166.5L443.4,154.0L440.4,144.1L436.9,134.4L433.0,124.9L428.6,115.6L423.7,106.5L417.0,95.5L411.2,87.0L405.0,78.8L398.3,70.9L389.5,61.5L382.0,54.4L372.2,46.0L364.0,39.8L355.5,34.0L344.5,27.3L335.4,22.4L326.1,18.0L315.2,13.6L284.1,75.8L291.5,78.8L298.9,82.4L304.6,85.6L311.6,90.0L317.0,93.9L323.5,99.1L328.4,103.6L334.3,109.6L338.8,114.6L344.1,121.3L348.0,126.8L352.5,134.0L356.6,141.5L359.6,147.7L362.3,154.1L365.3,162.2L367.3,168.8L369.4,177.2L371.1,185.7L372.0,192.6L372.8,201.3L373.0,208.3L372.9,215.2L372.4,223.9L371.3,232.6L370.1,239.4L368.6,246.2L366.3,254.5L363.6,262.7L361.0,269.1L358.2,275.4L354.2,283.0L348.0,293.2L344.1,298.7L339.9,304.1L332.0,312.8L327.2,317.5L322.2,321.9L313.0,329.0L307.5,332.7L301.8,336.0L296.0,339.1L290.0,341.8L283.9,344.3L277.8,346.4L269.9,348.5L262.0,350.2L253.9,351.3L245.9,351.9L128.0,352.0L182.5,243.0L264.5,243.0L298.5,175.0L70.0,175.0L70.0,68.0ZM224.5,159.0L304.0,0.0L228.0,0.0L148.5,159.0Z" fill-rule="evenodd"/></symbol></svg>
 <header class="topbar">
-  <a class="brand" href="#/" onclick="goHome(event)"><span class="mark"><svg viewBox="0 0 451 420" role="img" aria-label="FD — Fully Defined logo"><use href="#fd-mark"/></svg><sup>™</sup></span><span class="bt">Majdy <span>Al-Sous</span><small>Design Engineer · <b>Sheet Metal</b> · CFD</small></span></a>
+  <a class="brand" href="#/" onclick="goHome(event)"><span class="mark"><iframe class="fd-anim" src="images/brand/fd-logo-animated.html?layout=row&amp;theme=dark&amp;bg=0" title="Fully Defined logo" tabindex="-1" aria-hidden="true" scrolling="no"></iframe><svg viewBox="0 0 451 420" role="img" aria-label="FD — Fully Defined logo"><use href="#fd-mark"/></svg><sup>™</sup></span><span class="bt">Majdy <span>Al-Sous</span><small>Design Engineer · <b>Sheet Metal</b> · CFD</small></span></a>
   <nav class="main" aria-label="Main">
     <a href="#stage" data-s="stage" class="on">Plates</a>
     <a href="#capabilities" data-s="capabilities">Capabilities</a>
@@ -624,8 +629,7 @@ nav.main{flex:0 1 auto;min-width:0}
     <div class="sec-head reveal"><h2>Fully Defined<span class="tm">™</span> — <em>freelance, worldwide.</em></h2><div class="side">Remote commissions ·<br>written, fixed-scope quotations</div></div>
     <div class="fl">
       <div class="fl-card glass reveal">
-        <svg viewBox="0 0 451 420" role="img" aria-label="FD — Fully Defined logo"><use href="#fd-mark"/></svg>
-        <div class="wm">Fully Defined<span class="tm">™</span></div>
+        <div class="fd-lock"><iframe src="images/brand/fd-logo-animated.html?layout=stack&amp;theme=dark&amp;bg=0" title="Fully Defined logo, animated" loading="lazy" tabindex="-1" scrolling="no"></iframe><span class="tm">™</span></div>
         <p>The freelance practice of <b>Eng. Majdy Al-Sous</b>, taking design and simulation commissions since 2021. The name is the SolidWorks sketch state where every dimension and relation is resolved: <b>nothing left to guess</b> when the files reach your shop floor.</p>
         <p>Projects run remotely, in English or Arabic, for clients in any country.</p>
         <div class="c-links"><a class="primary" href="mailto:majdy32047@gmail.com?subject=Quotation%20request%20%E2%80%94%20Fully%20Defined">Request a quotation</a></div>
@@ -1482,7 +1486,7 @@ const PROJECTS = [
   summary:"TAYYEM's 20 kg hummus grinder: a motor head on a stainless column driving a cutter shaft down into a bowl that hangs from the column. The machine went through several rounds of redesign before it reached this version, with two aims — take the vibration out of the head and column, and get the most complete mixing and the best efficiency from every batch. It is now a running product: 40 units shipped to the United States, and up to 50 a month sold in Jordan.",
   metric:"20 kg batch · 40 units exported to the USA · up to 50 units a month in Jordan",
   v:"1",
-  meta:{Role:"Design &amp; development — machine design, sheet metal, DFM", Employer:"TAYYEM Engineering Industries", Market:"Jordan · export to the United States", Material:"Stainless steel sheet", Tools:"SolidWorks", Year:"2026"},
+  meta:{Role:"Design &amp; development — machine design, sheet metal, DFM", Employer:"TAYYEM Engineering Industries", Market:"Jordan · export to the United States", Material:"Food-grade stainless steel 304", Tools:"SolidWorks", Year:"2026"},
   overview:"A hummus grinder works hard for long cycles: a heavy charge in the bowl, a cutter at the end of a long shaft, and the motor sitting high on a column. That layout is what makes this kind of machine shake — the mass is at the top and the load is at the far end of the shaft — and vibration is what loosens fixings, wears the drive and spoils the mix. The goal was a 20 kg machine a kitchen can run all day, built in numbers on TAYYEM's own floor.",
   approach:"The design reached this form through repeated rounds of building, testing and changing it, not in a single pass. The motor head sits in a rolled stainless cover with a laser-cut vent pattern on top, carried on a mounting plate bolted to a folded stainless column, and the column stands on a wide H-shaped base of folded sections that spreads the footprint under the head. The bowl hangs on hook tabs welded to the column. Each iteration went after one of the two targets: changes to the head, column and mounting to stop the vibration, and changes to the cutter and bowl arrangement to give the most thorough mix and the best efficiency per batch. The version shown here is the one that met both, and it is the one now in production.",
   results:[
@@ -1490,7 +1494,7 @@ const PROJECTS = [
     "Mixing and efficiency improved step by step — the final design gives the <b>most complete mix per batch</b> of all the versions tried",
     "<b>40 units</b> built and shipped to the United States",
     "In regular production for the local market — <b>up to 50 units a month</b> in Jordan",
-    "Stainless sheet-metal construction throughout — cover, column, bowl and base built at TAYYEM"
+    "<b>Food-grade stainless 304</b> sheet-metal construction throughout — cover, column, bowl and base built at TAYYEM"
   ],
   groups:[
     {t:"The Machine", reg:"Design", count:"04",
@@ -1902,4 +1906,4 @@ rebuild();route();requestAnimationFrame(tick);
 </script>
 <script data-goatcounter="https://majdysoos.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
-</html>
+</html>
