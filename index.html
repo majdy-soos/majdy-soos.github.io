@@ -522,6 +522,24 @@ html,body{overflow-x:hidden;max-width:100%;width:100%}
 .fl-card svg{height:86px;width:auto;fill:var(--ivory)}
 .fd-anim{display:none;border:0;background:transparent;pointer-events:none;color-scheme:normal;height:36px;width:199px;transition:height .4s,width .4s}
 @media(min-width:1100px){.brand .mark .fd-anim{display:block}.brand .mark svg{display:none}.topbar.solid .brand .mark .fd-anim{height:30px;width:166px}}
+/* ===== intro: logo full screen, docks into the header, drum comes forward ===== */
+#intro{position:fixed;inset:0;z-index:300;background:radial-gradient(ellipse at 50% 46%,rgba(18,38,64,.5),rgba(7,15,27,.94) 72%);transition:background 1s ease,opacity .6s ease;cursor:pointer}
+#intro iframe{position:fixed;border:0;background:transparent;pointer-events:none;color-scheme:normal;transform-origin:0 0;will-change:transform,opacity;opacity:0;transition:opacity .5s ease}
+#intro.ready iframe{opacity:1}
+#intro.docking{background:transparent;pointer-events:none}
+#intro.docking iframe{transition:transform 1.15s cubic-bezier(.65,0,.2,1),opacity .5s ease .75s}
+#introSkip{position:fixed;right:28px;bottom:26px;font-family:var(--fm);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);background:rgba(255,255,255,.04);border:1px solid rgba(230,203,138,.22);border-radius:999px;padding:10px 16px;cursor:pointer;opacity:0;transition:opacity .6s ease 1.2s,color .25s,border-color .25s}
+#intro.ready #introSkip{opacity:1}#introSkip:hover{color:var(--brass3);border-color:rgba(224,84,91,.7)}
+#intro.docking #introSkip{opacity:0;transition:opacity .2s}
+body.intro-on{overflow:hidden}
+body.intro-on #scene{opacity:0;transform:scale(.2)}
+body.intro-on .title-block,body.intro-on .filters-wrap,body.intro-on .hint,body.intro-on .numerals,body.intro-on a.more,body.intro-on .brand .bt,body.intro-on nav.main{opacity:0}
+body.intro-mark .brand .mark{opacity:0}
+body.intro-run #scene{transition:transform 1.9s cubic-bezier(.24,.62,.22,1),opacity .5s ease-out;will-change:transform,opacity}
+body.intro-run .brand .bt,body.intro-run nav.main{transition:opacity .7s ease .9s}body.intro-run .brand .mark{transition:opacity .35s ease}
+body.intro-run .title-block{transition:opacity .9s ease 1.1s}body.intro-run .numerals{transition:opacity .9s ease 1.3s}
+body.intro-run .filters-wrap,body.intro-run .hint,body.intro-run a.more{transition:opacity .9s ease 1.5s}
+@media(max-width:760px){#introSkip{right:16px;bottom:18px}}
 .fd-lock{display:flex;align-items:flex-start;gap:4px;align-self:flex-start;margin-bottom:6px}
 .fd-lock iframe{border:0;background:transparent;pointer-events:none;color-scheme:normal;height:150px;width:342px;max-width:100%}
 .fd-lock .tm{font-size:13px;margin-top:4px}
@@ -564,11 +582,13 @@ nav.main{flex:0 1 auto;min-width:0}
 </style>
 </head>
 <body>
+<script>/* decide before first paint whether the logo intro runs */(function(){var run=true;try{run=sessionStorage.getItem('fdIntro')!=='1'}catch(e){}if(/^#\/(project|org)\//.test(location.hash)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))run=false;window.__fdIntro=run;if(run)document.body.className+=' intro-on intro-run intro-mark';})();</script>
 <canvas id="flow" aria-hidden="true"></canvas><div class="vignette"></div><div class="grain"></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="fd-mark" viewBox="0 0 451 420"><path d="M176.0,68.0L210.0,0.0L0.0,0.0L0.0,420.0L70.0,280.0L70.0,243.0L106.5,243.0L18.0,420.0L246.2,419.9L259.0,419.2L271.8,417.7L284.5,415.4L297.0,412.4L306.9,409.4L316.6,405.9L328.5,400.9L337.7,396.4L346.7,391.4L355.5,386.0L366.1,378.7L374.2,372.3L382.0,365.6L389.5,358.5L398.3,349.1L405.0,341.2L411.2,333.0L418.4,322.3L423.7,313.5L428.6,304.4L433.0,295.1L436.9,285.6L441.2,273.4L444.1,263.5L446.4,253.5L448.7,240.8L450.0,230.6L450.7,220.3L451.0,210.0L450.6,197.1L449.7,186.9L448.3,176.6L446.4,166.5L443.4,154.0L440.4,144.1L436.9,134.4L433.0,124.9L428.6,115.6L423.7,106.5L417.0,95.5L411.2,87.0L405.0,78.8L398.3,70.9L389.5,61.5L382.0,54.4L372.2,46.0L364.0,39.8L355.5,34.0L344.5,27.3L335.4,22.4L326.1,18.0L315.2,13.6L284.1,75.8L291.5,78.8L298.9,82.4L304.6,85.6L311.6,90.0L317.0,93.9L323.5,99.1L328.4,103.6L334.3,109.6L338.8,114.6L344.1,121.3L348.0,126.8L352.5,134.0L356.6,141.5L359.6,147.7L362.3,154.1L365.3,162.2L367.3,168.8L369.4,177.2L371.1,185.7L372.0,192.6L372.8,201.3L373.0,208.3L372.9,215.2L372.4,223.9L371.3,232.6L370.1,239.4L368.6,246.2L366.3,254.5L363.6,262.7L361.0,269.1L358.2,275.4L354.2,283.0L348.0,293.2L344.1,298.7L339.9,304.1L332.0,312.8L327.2,317.5L322.2,321.9L313.0,329.0L307.5,332.7L301.8,336.0L296.0,339.1L290.0,341.8L283.9,344.3L277.8,346.4L269.9,348.5L262.0,350.2L253.9,351.3L245.9,351.9L128.0,352.0L182.5,243.0L264.5,243.0L298.5,175.0L70.0,175.0L70.0,68.0ZM224.5,159.0L304.0,0.0L228.0,0.0L148.5,159.0Z" fill-rule="evenodd"/></symbol></svg>
+<div id="intro" aria-hidden="true"><iframe id="introLogo" title="Fully Defined logo" tabindex="-1" scrolling="no"></iframe><button id="introSkip" type="button" tabindex="-1">Skip intro</button></div>
 <header class="topbar">
-  <a class="brand" href="#/" onclick="goHome(event)"><span class="mark"><iframe class="fd-anim" src="images/brand/fd-logo-animated.html?layout=row&amp;theme=dark&amp;bg=0" title="Fully Defined logo" tabindex="-1" aria-hidden="true" scrolling="no"></iframe><svg viewBox="0 0 451 420" role="img" aria-label="FD — Fully Defined logo"><use href="#fd-mark"/></svg><sup>™</sup></span><span class="bt">Majdy <span>Al-Sous</span><small>Design Engineer · <b>Sheet Metal</b> · CFD</small></span></a>
+  <a class="brand" href="#/" onclick="goHome(event)"><span class="mark"><iframe class="fd-anim" src="images/brand/fd-logo-animated.html?layout=row&amp;theme=dark&amp;bg=0&amp;capture=1" title="Fully Defined logo" tabindex="-1" aria-hidden="true" scrolling="no"></iframe><svg viewBox="0 0 451 420" role="img" aria-label="FD — Fully Defined logo"><use href="#fd-mark"/></svg><sup>™</sup></span><span class="bt">Majdy <span>Al-Sous</span><small>Design Engineer · <b>Sheet Metal</b> · CFD</small></span></a>
   <nav class="main" aria-label="Main">
     <a href="#stage" data-s="stage" class="on">Plates</a>
     <a href="#capabilities" data-s="capabilities">Capabilities</a>
@@ -1905,5 +1925,51 @@ document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return
 rebuild();route();requestAnimationFrame(tick);
 </script>
 <script data-goatcounter="https://majdysoos.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+/* Intro: the Fully Defined logo plays full screen once per visit, flies into its place in the header,
+   and the drum comes forward out of the depth of the screen. Click, key, wheel or touch skips. */
+(function(){
+  const body=document.body, intro=document.getElementById('intro'), fr=document.getElementById('introLogo');
+  const hdr=document.querySelector('.brand .fd-anim'), mono=document.querySelector('.brand .mark svg');
+  const T_DOCK=9.8, wide=()=>innerWidth>=1100;
+  let hStart=null, hWall=0;
+  const hRender=t=>{try{hdr.contentWindow.render&&hdr.contentWindow.render(t)}catch(e){}};
+  (function hLoop(){ if(hStart!==null&&wide()&&!document.hidden) hRender(hStart+(performance.now()-hWall)/1000); requestAnimationFrame(hLoop); })();
+  const startHeader=t=>{hStart=t;hWall=performance.now()};
+  if(!window.__fdIntro){ intro.remove(); startHeader(T_DOCK); return; }
+  const row=wide(), AR=row?7839/1420:6839/3000;
+  fr.src='images/brand/fd-logo-animated.html?layout='+(row?'row':'stack')+'&theme=dark&bg=0&capture=1';
+  let start=null, t=0, docking=false, offs=0, box;
+  function place(){
+    const w=row?Math.min(innerWidth*.86,1240):Math.min(innerWidth*.86,560), h=w/AR;
+    box={x:(innerWidth-w)/2, y:(innerHeight-h)/2*.94, w, h};
+    Object.assign(fr.style,{left:box.x+'px',top:box.y+'px',width:w+'px',height:h+'px'});
+  }
+  place(); addEventListener('resize',()=>{if(!docking)place()});
+  function frame(){
+    if(start!==null){ t=(performance.now()-start)/1000+offs; try{fr.contentWindow.render(t)}catch(e){} if(!docking&&t>=T_DOCK) dock(); }
+    if(intro.isConnected) requestAnimationFrame(frame);
+  }
+  fr.addEventListener('load',()=>{ intro.classList.add('ready'); start=performance.now(); requestAnimationFrame(frame); });
+  setTimeout(()=>{ if(start===null){ start=performance.now(); offs=T_DOCK; requestAnimationFrame(frame); } },4000);
+  function skipNow(e){ if(docking) return; if(e&&e.type==='keydown'&&['Tab','Shift','Alt','Control','Meta'].includes(e.key)) return; offs+=Math.max(0,T_DOCK-t); if(start===null) start=performance.now(); }
+  ['click','wheel','touchstart'].forEach(ev=>intro.addEventListener(ev,skipNow,{passive:true}));
+  addEventListener('keydown',skipNow);
+  function dock(){
+    docking=true; try{sessionStorage.setItem('fdIntro','1')}catch(e){}
+    removeEventListener('keydown',skipNow);
+    const tgt=(row&&wide()?hdr:mono).getBoundingClientRect();
+    let s, dx, dy;
+    if(row&&wide()){ s=tgt.width/box.w; dx=tgt.left-box.x; dy=tgt.top-box.y; }
+    else { s=(tgt.height*2.6)/box.h; dx=tgt.left+tgt.width/2-box.x-box.w*s/2; dy=tgt.top+tgt.height/2-box.y-box.h*s*0.36; }
+    intro.classList.add('docking');
+    requestAnimationFrame(()=>{ fr.style.transform=`translate(${dx}px,${dy}px) scale(${s})`; if(!(row&&wide())) fr.style.opacity='0'; });
+    setTimeout(()=>body.classList.remove('intro-on'),120);
+    setTimeout(()=>{ startHeader(t); hRender(t); body.classList.remove('intro-mark'); },1180);
+    setTimeout(()=>intro.remove(),1600);
+    setTimeout(()=>body.classList.remove('intro-run'),4200);
+  }
+})();
+</script>
 </body>
 </html>
