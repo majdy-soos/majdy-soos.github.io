@@ -115,7 +115,7 @@ nav.main a.on{color:#fff;background:linear-gradient(135deg,var(--red2),var(--red
 .plate .corner.bl{bottom:-1px;left:-1px;border-width:0 0 1px 1px;border-bottom-left-radius:var(--r)}.plate .corner.br{bottom:-1px;right:-1px;border-width:0 1px 1px 0;border-bottom-right-radius:var(--r)}
 .plate.front .corner{opacity:1}
 .plate .refl{position:absolute;left:0;right:0;top:100%;height:60%;margin-top:6px;overflow:hidden;pointer-events:none;opacity:.34;border-radius:var(--r);transform:scaleY(-1);-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 80%);mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 80%)}
-.plate .refl img{filter:blur(1.5px) saturate(.6)}
+.plate .refl img{opacity:.8}
 .plate.leaving{transition:transform .7s cubic-bezier(.6,0,.9,.3),opacity .5s;opacity:0!important}
 .plate.entering{animation:enter .8s cubic-bezier(.2,.8,.2,1) both}
 @keyframes enter{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:blur(0)}}
@@ -521,15 +521,20 @@ html,body{overflow-x:hidden;max-width:100%;width:100%}
 .fl-card{padding:34px 30px;display:flex;flex-direction:column;align-items:flex-start}
 .fl-card svg{height:86px;width:auto;fill:var(--ivory)}
 .fd-anim{display:none;pointer-events:none;height:36px;width:199px;transition:height .4s,width .4s}
-@media(min-width:1100px){.brand .mark .fd-anim{display:block}.brand .mark svg{display:none}.topbar.solid .brand .mark .fd-anim{height:30px;width:166px}}
+.fd-anim img{height:100%;width:auto;display:block}.fd-anim .fd-m{width:13.625%}.fd-anim .fd-w{width:86.375%}
+/* the FD mark breathes in place: transform only, so it costs nothing while scrolling */
+@keyframes fdPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+.fd-m,.fd-lock .lm,.brand .mark svg{animation:fdPulse 2.6s ease-in-out infinite;transform-origin:50% 50%;will-change:transform}
+@media(prefers-reduced-motion:reduce){.fd-m,.fd-lock .lm,.brand .mark svg{animation:none}}
+@media(min-width:1100px){.brand .mark .fd-anim{display:flex}.brand .mark svg{display:none}.topbar.solid .brand .mark .fd-anim{height:30px;width:166px}}
 /* ===== intro: logo full screen, docks into the header, drum comes forward ===== */
-#intro{position:fixed;inset:0;z-index:300;background:rgb(9,19,35);transition:background-color .9s ease;cursor:pointer}
+#intro{position:fixed;inset:0;z-index:300;background:#0a1524;transition:background-color .9s ease;cursor:pointer}
 #intro video,#intro img{position:fixed;display:block;pointer-events:none;transform-origin:0 0}
-#intro video{opacity:0;transition:opacity .4s ease;mix-blend-mode:screen;background:#000}
+#intro video{opacity:0;transition:opacity .35s ease}
 #intro.ready video{opacity:1}
 #intro img{opacity:0;will-change:transform,opacity}
 #intro.docking img{opacity:1}#intro.docking video{opacity:0;transition:none}
-#intro.docking{background-color:rgba(9,19,35,0);pointer-events:none}
+#intro.docking{background-color:rgba(10,21,36,0);pointer-events:none}
 #intro.flying img{transition:transform 1.1s cubic-bezier(.65,0,.2,1),opacity .45s ease .7s}
 #introSkip{position:fixed;right:28px;bottom:26px;font-family:var(--fm);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);background:rgba(255,255,255,.04);border:1px solid rgba(230,203,138,.22);border-radius:999px;padding:10px 16px;cursor:pointer;opacity:0;transition:opacity .6s ease 1.2s,color .25s,border-color .25s}
 #intro.ready #introSkip{opacity:1}#introSkip:hover{color:var(--brass3);border-color:rgba(224,84,91,.7)}
@@ -544,8 +549,9 @@ body.intro-run .brand .bt,body.intro-run nav.main{transition:opacity .7s ease .9
 body.intro-run .title-block{transition:opacity .9s ease 1.1s}body.intro-run .numerals{transition:opacity .9s ease 1.3s}
 body.intro-run .filters-wrap,body.intro-run .hint,body.intro-run a.more{transition:opacity .9s ease 1.5s}
 @media(max-width:760px){#introSkip{right:16px;bottom:18px}}
+#capabilities,#freelance,#credentials,#library,#contact{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .fd-lock{display:flex;align-items:flex-start;gap:4px;align-self:flex-start;margin-bottom:6px}
-.fd-lock video{display:block;pointer-events:none;height:150px;width:342px;max-width:100%;mix-blend-mode:screen;background:#000}
+.fd-lock .lk{width:342px;max-width:100%}.fd-lock .lk img{display:block;width:100%;height:auto}
 .fd-lock .tm{font-size:13px;margin-top:4px}
 .fl-card .wm{font-family:var(--fm);font-size:12px;letter-spacing:.42em;text-transform:uppercase;color:var(--brass3);margin-top:20px}
 .fl-card p{font-size:13.5px;line-height:1.7;color:var(--soft);margin-top:16px}
@@ -577,7 +583,7 @@ nav.main{flex:0 1 auto;min-width:0}
 #stage.m2 .title-block .eyebrow,#stage.m3 .title-block .eyebrow{margin-top:8px}
 #stage.m2 .hero-badges{margin-top:10px}#stage.m2 .hero-badges img{width:38px;height:38px}
 @media(max-width:1100px){.fl{grid-template-columns:1fr}.fl-steps{grid-template-columns:repeat(2,1fr)}.fl-step:nth-child(3){border-left:0}.fl-step:nth-child(n+3){border-top:1px solid rgba(230,203,138,.16)}}
-@media(max-width:760px){.brand{gap:10px}.brand .mark svg{height:28px}.topbar.solid .brand .mark svg{height:24px}.fl-grid{grid-template-columns:1fr;gap:10px}.fl-card{padding:26px 22px}.fl-card svg{height:64px}.fd-lock video{height:118px;width:269px}.fl-card .c-links{align-self:stretch}.fl-steps{grid-template-columns:1fr;padding:4px 6px}.fl-step{border-left:0!important;border-top:1px solid rgba(230,203,138,.16)}.fl-step:first-child{border-top:0}}
+@media(max-width:760px){.brand{gap:10px}.brand .mark svg{height:28px}.topbar.solid .brand .mark svg{height:24px}.fl-grid{grid-template-columns:1fr;gap:10px}.fl-card{padding:26px 22px}.fl-card svg{height:64px}.fd-lock .lk{width:269px}.fl-card .c-links{align-self:stretch}.fl-steps{grid-template-columns:1fr;padding:4px 6px}.fl-step{border-left:0!important;border-top:1px solid rgba(230,203,138,.16)}.fl-step:first-child{border-top:0}}
 .filters button{white-space:nowrap}
 .topbar{flex-wrap:nowrap}.brand{white-space:nowrap}
 @media(min-width:761px) and (max-width:1020px){nav.main a{padding:9px 9px;letter-spacing:.08em}.brand small{display:none}.topbar{padding-left:24px;padding-right:24px}}
@@ -592,7 +598,7 @@ nav.main{flex:0 1 auto;min-width:0}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="fd-mark" viewBox="0 0 451 420"><path d="M176.0,68.0L210.0,0.0L0.0,0.0L0.0,420.0L70.0,280.0L70.0,243.0L106.5,243.0L18.0,420.0L246.2,419.9L259.0,419.2L271.8,417.7L284.5,415.4L297.0,412.4L306.9,409.4L316.6,405.9L328.5,400.9L337.7,396.4L346.7,391.4L355.5,386.0L366.1,378.7L374.2,372.3L382.0,365.6L389.5,358.5L398.3,349.1L405.0,341.2L411.2,333.0L418.4,322.3L423.7,313.5L428.6,304.4L433.0,295.1L436.9,285.6L441.2,273.4L444.1,263.5L446.4,253.5L448.7,240.8L450.0,230.6L450.7,220.3L451.0,210.0L450.6,197.1L449.7,186.9L448.3,176.6L446.4,166.5L443.4,154.0L440.4,144.1L436.9,134.4L433.0,124.9L428.6,115.6L423.7,106.5L417.0,95.5L411.2,87.0L405.0,78.8L398.3,70.9L389.5,61.5L382.0,54.4L372.2,46.0L364.0,39.8L355.5,34.0L344.5,27.3L335.4,22.4L326.1,18.0L315.2,13.6L284.1,75.8L291.5,78.8L298.9,82.4L304.6,85.6L311.6,90.0L317.0,93.9L323.5,99.1L328.4,103.6L334.3,109.6L338.8,114.6L344.1,121.3L348.0,126.8L352.5,134.0L356.6,141.5L359.6,147.7L362.3,154.1L365.3,162.2L367.3,168.8L369.4,177.2L371.1,185.7L372.0,192.6L372.8,201.3L373.0,208.3L372.9,215.2L372.4,223.9L371.3,232.6L370.1,239.4L368.6,246.2L366.3,254.5L363.6,262.7L361.0,269.1L358.2,275.4L354.2,283.0L348.0,293.2L344.1,298.7L339.9,304.1L332.0,312.8L327.2,317.5L322.2,321.9L313.0,329.0L307.5,332.7L301.8,336.0L296.0,339.1L290.0,341.8L283.9,344.3L277.8,346.4L269.9,348.5L262.0,350.2L253.9,351.3L245.9,351.9L128.0,352.0L182.5,243.0L264.5,243.0L298.5,175.0L70.0,175.0L70.0,68.0ZM224.5,159.0L304.0,0.0L228.0,0.0L148.5,159.0Z" fill-rule="evenodd"/></symbol></svg>
 <div id="intro" aria-hidden="true"><video id="introVid" muted playsinline preload="none" disablepictureinpicture></video><img id="introEnd" alt=""><button id="introSkip" type="button" tabindex="-1">Skip intro</button></div>
 <header class="topbar">
-  <a class="brand" href="#/" onclick="goHome(event)"><span class="mark"><img class="fd-anim" src="images/brand/fd-logo-header.png" alt="" width="199" height="36"><svg viewBox="0 0 451 420" role="img" aria-label="FD — Fully Defined logo"><use href="#fd-mark"/></svg><sup>™</sup></span><span class="bt">Majdy <span>Al-Sous</span><small>Design Engineer · <b>Sheet Metal</b> · CFD</small></span></a>
+  <a class="brand" href="#/" onclick="goHome(event)"><span class="mark"><span class="fd-anim"><img class="fd-m" src="images/brand/fd-mono.png" alt=""><img class="fd-w" src="images/brand/fd-word.png" alt=""></span><svg viewBox="0 0 451 420" role="img" aria-label="FD — Fully Defined logo"><use href="#fd-mark"/></svg><sup>™</sup></span><span class="bt">Majdy <span>Al-Sous</span><small>Design Engineer · <b>Sheet Metal</b> · CFD</small></span></a>
   <nav class="main" aria-label="Main">
     <a href="#stage" data-s="stage" class="on">Plates</a>
     <a href="#capabilities" data-s="capabilities">Capabilities</a>
@@ -653,7 +659,7 @@ nav.main{flex:0 1 auto;min-width:0}
     <div class="sec-head reveal"><h2>Fully Defined<span class="tm">™</span> — <em>freelance, worldwide.</em></h2><div class="side">Remote commissions ·<br>written, fixed-scope quotations</div></div>
     <div class="fl">
       <div class="fl-card glass reveal">
-        <div class="fd-lock"><video id="flLogo" src="images/brand/fd-logo-card.mp4" muted playsinline preload="metadata" disablepictureinpicture aria-label="Fully Defined logo, animated"></video><span class="tm">™</span></div>
+        <div class="fd-lock"><div class="lk" role="img" aria-label="Fully Defined logo"><img class="lm" src="images/brand/fd-stack-mono.png" alt="" loading="lazy"><img class="lw" src="images/brand/fd-stack-word.png" alt="" loading="lazy"></div><span class="tm">™</span></div>
         <p>The freelance practice of <b>Eng. Majdy Al-Sous</b>, taking design and simulation commissions since 2021. The name is the SolidWorks sketch state where every dimension and relation is resolved: <b>nothing left to guess</b> when the files reach your shop floor.</p>
         <p>Projects run remotely, in English or Arabic, for clients in any country.</p>
         <div class="c-links"><a class="primary" href="mailto:majdy32047@gmail.com?subject=Quotation%20request%20%E2%80%94%20Fully%20Defined">Request a quotation</a></div>
@@ -1597,6 +1603,8 @@ const DOCS = [
 ];
 PROJECTS.forEach((p,i)=>{p.n=ROMAN[i];p.idx=i});
 const cover=p=>`images/${p.id}-cover.jpg${p.v?`?v=${p.v}`:''}`;
+/* the drum shows small thumbnails (about 30 KB each); the full cover loads only when a plate is opened */
+const thumb=p=>`images/thumbs/${p.id}.jpg${p.v?`?v=${p.v}`:''}`;
 const imgf=(p,f)=>`images/${p.id}-${f}.jpg${p.v?`?v=${p.v}`:''}`;
 const strip=h=>{const t=document.createElement('div');t.innerHTML=h;return t.textContent};
 
@@ -1633,9 +1641,9 @@ function layout(){const n=Math.max(active.length,1);step=360/n;let cw=innerWidth
   cw=Math.max(170,Math.min(cw,(bot-top)/0.84));ring.style.transform='translateY('+Math.round((top+bot)/2-H/2)+'px)'}else{ring.style.transform='';document.querySelector('.title-block').style.bottom=''}
  document.documentElement.style.setProperty('--cw',cw+'px');R=Math.max(560,(cw*1.15*n)/(2*Math.PI))}
 function plateHTML(p){return `<div class="frame"><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
- <div class="mat"><img src="${cover(p)}" alt="${strip(p.title).replace(/"/g,'&quot;')}" draggable="false" loading="lazy"><div class="sheen"></div>
+ <div class="mat"><img src="${thumb(p)}" alt="${strip(p.title).replace(/"/g,'&quot;')}" draggable="false" decoding="async"><div class="sheen"></div>
  <div class="band"><div class="num"><span>Plate ${p.n}</span><i>${strip(p.tag).split('·')[0].trim()}</i></div><h3>${p.title}</h3><div class="brief">${p.brief||''}</div></div></div></div>
- <div class="refl"><img src="${cover(p)}" alt="" draggable="false" loading="lazy"></div>`}
+ <div class="refl"><img src="${thumb(p)}" alt="" draggable="false" loading="lazy"></div>`}
 function buildNumerals(){document.getElementById('numerals').innerHTML=active.map((p,i)=>`<b data-i="${i}" title="${strip(p.title)}">${p.n}</b>`).join('');
  document.querySelectorAll('.numerals b').forEach(b=>b.onclick=()=>goTo(+b.dataset.i));document.getElementById('kick').textContent=`Plates I–${ROMAN[PROJECTS.length-1]}`}
 function goTo(i){const want=-i*step;let d=want-target;d=((d%360)+540)%360-180;target+=d;lastInput=performance.now()}
@@ -1944,10 +1952,6 @@ rebuild();route();requestAnimationFrame(tick);
   const body=document.body, intro=document.getElementById('intro'), vid=document.getElementById('introVid'), end=document.getElementById('introEnd');
   const hdr=document.querySelector('.brand .fd-anim'), mono=document.querySelector('.brand .mark svg');
   const wide=()=>innerWidth>=1100;
-  /* Fully Defined section: the logo video plays once when it comes into view, then holds its last frame */
-  (function(){ const v=document.getElementById('flLogo'); if(!v) return; let played=false;
-    new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting&&!played){ played=true; v.play().catch(()=>{ try{v.currentTime=v.duration||12}catch(_){} }); } }),{threshold:.4}).observe(v);
-  })();
   if(!window.__fdIntro){ intro.remove(); return; }
   const row=wide(), AR=row?1600/290:760/334, B='images/brand/';
   end.src=B+(row?'fd-intro-row-end.png':'fd-intro-stack-end.png');
@@ -1959,10 +1963,12 @@ rebuild();route();requestAnimationFrame(tick);
     for(const el of [vid,end]) Object.assign(el.style,{left:box.x+'px',top:box.y+'px',width:w+'px',height:h+'px'});
   }
   place(); addEventListener('resize',()=>{if(!docking)place()});
-  const go=()=>{ intro.classList.add('ready'); vid.play().catch(()=>dock()); };
-  if(vid.readyState>=3) go(); else vid.addEventListener('canplay',go,{once:true});
+  /* play() is called straight away: phones do not preload video, so waiting for it to be "ready" never ends there */
+  vid.addEventListener('playing',()=>intro.classList.add('ready'),{once:true});
   vid.addEventListener('ended',()=>dock());
-  setTimeout(()=>{ if(vid.paused&&!docking) dock(); },5000);
+  const still=()=>{ if(docking) return; end.style.transition='opacity .5s ease'; end.style.opacity='1'; setTimeout(dock,1300); };  /* autoplay blocked: show the finished logo, then dock */
+  const pr=vid.play(); if(pr&&pr.catch) pr.catch(still);
+  setTimeout(()=>{ if(!docking&&vid.currentTime<0.05) still(); },3500);
   function skipNow(e){ if(docking) return; if(e&&e.type==='keydown'&&['Tab','Shift','Alt','Control','Meta'].includes(e.key)) return; dock(); }
   ['click','wheel','touchstart'].forEach(ev=>intro.addEventListener(ev,skipNow,{passive:true}));
   addEventListener('keydown',skipNow);
