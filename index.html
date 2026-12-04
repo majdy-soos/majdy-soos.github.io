@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Majdy Al-Sous — Mechanical Design &amp; Simulation Engineer · Fully Defined™</title>
-<meta name="description" content="Design engineer and freelance practice Fully Defined — sheet metal, weldments, CFD and FEA, for clients worldwide. Twenty-four plates of selected work from more than 100 projects, every one released to production.">
+<meta name="description" content="Design engineer and freelance practice Fully Defined — sheet metal, weldments, CFD and FEA, for clients worldwide. Twenty-five plates of selected work from more than 100 projects, every one released to production.">
 <link rel="canonical" href="https://majdy-soos.github.io/">
 <link rel="icon" type="image/svg+xml" href="images/brand/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="images/brand/favicon-48.png">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fully Defined — Majdy Al-Sous">
 <meta property="og:title" content="Fully Defined™ — Mechanical Design &amp; Simulation · Majdy Al-Sous">
-<meta property="og:description" content="Freelance mechanical design and simulation, worldwide: sheet metal, machine design, CFD and FEA. Twenty-four plates of selected work from more than 100 projects.">
+<meta property="og:description" content="Freelance mechanical design and simulation, worldwide: sheet metal, machine design, CFD and FEA. Twenty-five plates of selected work from more than 100 projects.">
 <meta property="og:url" content="https://majdy-soos.github.io/">
 <meta property="og:image" content="https://majdy-soos.github.io/images/brand/og-cover.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -1576,9 +1576,62 @@ const PROJECTS = [
      ]}
   ]
 }
+,
+{
+  id:"ms-034", org:"freelance", cat:"cfd", tag:"CFD · Hydro Power · Transient Rotating Flow",
+  brief:"Two rotors, one housing, identical set-up — the optimised blade gives about 50% more power and doubles the best speed.",
+  title:"In-Pipe Helical Hydro Turbine — Baseline vs Optimised Rotor, Transient CFD",
+  summary:"A small hydro turbine that mounts in a Ø50.8 mm water pipe and harvests energy from the flow. Two three-bladed helical rotors, a NACA 0018 baseline and an optimised blade design, were simulated in the same housing with exactly the same mesh, time step and boundary conditions, at six speeds each, to find the shaft power, the best operating speed and the pressure drop each one costs the line.",
+  metric:"5 L/s · 6 speeds per rotor · 1.19 → 1.78 W peak power · best speed 317 → 618 rpm",
+  v:"1",
+  meta:{Role:"CFD simulation, post-processing &amp; reporting", Type:"Freelance CFD study", Scope:"Simulation only — rotor designs supplied", Tools:"SolidWorks Flow Simulation 2022 (transient, sliding mesh) · Transient Explorer · Python · Excel", Year:"2026"},
+  overview:"The unit sits inline in a water pipe: the flow leaves the Ø50.8 mm pipe, crosses a cylindrical housing (Ø120 mm inside, 140 mm high) and turns a vertical-axis helical rotor (Ø80 mm, 120 mm blade height) before leaving through the outlet pipe. A baseline rotor with NACA 0018 blades and a new optimised blade had to be compared fairly: how much shaft power each delivers at 5 L/s, at which speed, and how much pressure it takes from the line.",
+  approach:"Each rotor was solved as a fully three-dimensional, time-dependent problem with the rotor turning in a sliding-mesh rotating region, water at 20 °C, 5 L/s at the inlet and a fixed static pressure at the outlet, with the pipes extended 5 D upstream and 10 D downstream. The mesh (basic mesh plus local refinement on the rotating region, the blade surfaces and the gaps) was selected after comparing three levels, then used unchanged for both rotors. Six tip speed ratios from 0.375 to 1.50 were run per rotor on a 2° time step, every result is the mean over the last full revolution, and a run counted as converged only when its mean power changed by less than 0.1 W between the last two revolutions. Torque, power, pressure drop and efficiency goals were linked to the project parameters so the sweep stayed consistent, and the best point was re-run on a 0.5° step to check the time-step sensitivity.",
+  results:[
+    "Peak shaft power rises from <b>1.19 W to 1.78 W</b> at 5 L/s, about 50% more for the optimised blade",
+    "The best operating speed almost doubles, from <b>TSR 0.54 (317 rpm) to TSR 1.05 (618 rpm)</b>, so the generator has to be matched to the new rotor",
+    "The baseline stops generating above <b>TSR ≈ 0.78</b> and has to be driven by the water; the optimised rotor generates across the whole range",
+    "Best hydraulic efficiency <b>4.4% → 5.4%</b>, at the cost of about 1,000 Pa more pressure drop across the unit",
+    "Both rotors convert only about 5% of the hydraulic power taken: most of the loss is in the housing, so guiding the jet is the next lever",
+    "A 0.5° time-step check raised the optimised rotor's best-point power from <b>1.77 W to 2.86 W</b>; the comparison holds (same step for both), the absolute value on 2° is conservative"
+  ],
+  videos:[
+    {file:"videos/ms-034-v1.mp4", poster:"images/ms-034-v1-poster.jpg", portrait:true,
+     caption:"Vorticity on the mid-plane, baseline rotor (top) and optimised rotor (bottom), each at its best point, same colour scale — flow from bottom to top"},
+    {file:"videos/ms-034-v2.mp4", poster:"images/ms-034-v2-poster.jpg", portrait:false,
+     caption:"Optimised rotor at TSR 1.00 — velocity on the horizontal mid-plane over one revolution, recorded with Transient Explorer on a 0.5° time step"}
+  ],
+  docs:[{label:"Portfolio case study — In-Pipe Helical Hydro Turbine (PDF, 6 pages)", file:"files/ms-034-report.pdf"}],
+  groups:[
+    {t:"Performance", reg:"Results", count:"03",
+     spec:"5 L/s &nbsp;·&nbsp; six tip speed ratios per rotor, 0.375–1.50 &nbsp;·&nbsp; revolution-averaged power &nbsp;·&nbsp; 0.1 W convergence rule",
+     imgs:[
+      {f:"p1", hl:true, c:"Shaft power against tip speed ratio for both rotors — the baseline peaks at TSR 0.54 and turns into a brake above 0.78; the optimised rotor peaks at TSR 1.05 and generates across the whole range"},
+      {f:"p2", c:"Hydraulic efficiency and pressure drop across the unit for both rotors — the optimised rotor is more efficient above TSR 0.5 but takes about 1,000 Pa more from the line"},
+      {f:"p3", c:"Time-step check at the optimised rotor's best point — shaft power over time on the 2° and 0.5° steps, and one revolution on each"}
+     ]},
+    {t:"Baseline vs Optimised", reg:"Flow", count:"02",
+     spec:"Vorticity on the horizontal mid-plane &nbsp;·&nbsp; 0–400 1/s on both &nbsp;·&nbsp; each rotor at its best point",
+     imgs:[
+      {f:"c1", c:"Baseline NACA 0018 rotor at TSR 0.55 — only the blade crossing the narrow inlet jet works; the far-side blades shed vortices in slow, recirculating water"},
+      {f:"c2", hl:true, c:"Optimised rotor at TSR 1.00 — the same view and scale, with a more organised wake and less of the rotor working against the flow"}
+     ]},
+    {t:"Optimised Rotor Flow Field", reg:"Fields", count:"04",
+     spec:"TSR 1.00 (589 rpm) &nbsp;·&nbsp; top view, flow from bottom to top",
+     imgs:[
+      {f:"f1", c:"Velocity — the jet from the inlet pipe crossing the housing and the slow water on the far side of the rotor"},
+      {f:"f2", c:"Static pressure — high pressure on the face of the blade that meets the jet, falling towards the outlet"},
+      {f:"f3", c:"Velocity relative to the rotor — the flow over the blade crossing the jet stays attached"},
+      {f:"f4", c:"Vorticity — vortices shed from the blade tips and edges filling the housing downstream of the jet"}
+     ]}
+  ]
+}
 ];
 
 const DOCS = [
+  {type:"CFD Study", title:"In-Pipe Helical Hydro Turbine — Baseline vs Optimised Rotor",
+   desc:"Transient sliding-mesh CFD of two helical rotors in the same in-pipe housing at 5 L/s: power and efficiency curves over six speeds, flow-field comparison and a time-step sensitivity check.",
+   file:"files/ms-034-report.pdf"},
   {type:"Drawing Package", title:"Al-Hussein Sport Club Service Counter — Drawing Set, REV 2",
    desc:"Eight-sheet fabrication set for the 3,137 mm curved service counter: general arrangement, exploded assembly, glazing and wood-cover callouts, 1.8 mm galvanized outer shell sections, tube skeleton with section cuts, and a 33-item BOM totalling 15.6 m² of sheet and 30.2 m of tube.",
    file:"files/ms-023-counter.pdf"},
