@@ -1583,7 +1583,7 @@ const PROJECTS = [
   title:"In-Pipe Helical Hydro Turbine — Baseline vs Optimised Rotor, Transient CFD",
   summary:"A small hydro turbine that mounts in a Ø50.8 mm water pipe and harvests energy from the flow. Two three-bladed helical rotors, a NACA 0018 baseline and an optimised blade design, were simulated in the same housing with exactly the same mesh, time step and boundary conditions, at six speeds each, to find the shaft power, the best operating speed and the pressure drop each one costs the line.",
   metric:"5 L/s · 6 speeds per rotor · 1.19 → 1.78 W peak power · best speed 317 → 618 rpm",
-  v:"1",
+  v:"2",
   meta:{Role:"CFD simulation, post-processing &amp; reporting", Type:"Freelance CFD study", Scope:"Simulation only — rotor designs supplied", Tools:"SolidWorks Flow Simulation 2022 (transient, sliding mesh) · Transient Explorer · Python · Excel", Year:"2026"},
   overview:"The unit sits inline in a water pipe: the flow leaves the Ø50.8 mm pipe, crosses a cylindrical housing (Ø120 mm inside, 140 mm high) and turns a vertical-axis helical rotor (Ø80 mm, 120 mm blade height) before leaving through the outlet pipe. A baseline rotor with NACA 0018 blades and a new optimised blade had to be compared fairly: how much shaft power each delivers at 5 L/s, at which speed, and how much pressure it takes from the line.",
   approach:"Each rotor was solved as a fully three-dimensional, time-dependent problem with the rotor turning in a sliding-mesh rotating region, water at 20 °C, 5 L/s at the inlet and a fixed static pressure at the outlet, with the pipes extended 5 D upstream and 10 D downstream. The mesh (basic mesh plus local refinement on the rotating region, the blade surfaces and the gaps) was selected after comparing three levels, then used unchanged for both rotors. Six tip speed ratios from 0.375 to 1.50 were run per rotor on a 2° time step, every result is the mean over the last full revolution, and a run counted as converged only when its mean power changed by less than 0.1 W between the last two revolutions. Torque, power, pressure drop and efficiency goals were linked to the project parameters so the sweep stayed consistent, and the best point was re-run on a 0.5° step to check the time-step sensitivity.",
@@ -1603,6 +1603,13 @@ const PROJECTS = [
   ],
   docs:[{label:"Portfolio case study — In-Pipe Helical Hydro Turbine (PDF, 6 pages)", file:"files/ms-034-report.pdf"}],
   groups:[
+    {t:"The Model", reg:"Model", count:"03",
+     spec:"Ø50.8 mm pipe &nbsp;·&nbsp; housing Ø120 × 140 mm inside &nbsp;·&nbsp; rotor Ø80 mm, 120 mm blade height &nbsp;·&nbsp; vertical axis",
+     imgs:[
+      {f:"m1", hl:true, c:"The complete unit — the inlet pipe, the cylindrical housing with the rotor on its vertical axis, and the extended outlet pipe, as modelled for the simulation"},
+      {f:"m2", c:"Baseline rotor — three twisted NACA 0018 blades between two end plates on a through shaft"},
+      {f:"m3", c:"Optimised rotor — three helical blades of the new profile between the end plates, with no shaft through the flow"}
+     ]},
     {t:"Performance", reg:"Results", count:"03",
      spec:"5 L/s &nbsp;·&nbsp; six tip speed ratios per rotor, 0.375–1.50 &nbsp;·&nbsp; revolution-averaged power &nbsp;·&nbsp; 0.1 W convergence rule",
      imgs:[
